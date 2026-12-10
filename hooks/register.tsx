@@ -2,43 +2,95 @@ import type { Register, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
 
-// A terminal at night: near-black surfaces, light grey text, Claude orange.
-const { theme, problems } = makeColors({
-  label: 'Terminal',
-  only: 'dark',
-  roles: { accent: '#d97757', danger: '#e06c75', success: '#4eba65', warning: '#e5c07b', pro: '#b48ead' },
-  dark: {
-    gray: {
-      anchors: {
-        'surface-0': '#0c0c0c',
-        'surface-1': '#141414',
-        'surface-2': '#1a1a1a',
-        'surface-3': '#202020',
-        'text-primary': '#e6e6e6',
-        'text-secondary': '#bdbdbd',
-        'text-muted': '#9a9a9a',
-      },
-    },
+// Palettes for the terminal look. Each is built from its theme's published
+// colours (see the README for credits), shaped for makeColors: four surfaces,
+// darkest first, three text greys and five role colours.
+
+type Hex = `#${string}`
+
+type Palette = {
+  label: string
+  surfaces: [Hex, Hex, Hex, Hex]
+  text: [primary: Hex, secondary: Hex, muted: Hex]
+  accent: Hex
+  danger: Hex
+  success: Hex
+  warning: Hex
+  pro: Hex
+}
+
+const PALETTES = {
+  terminal: {
+    label: 'Terminal',
+    surfaces: ['#0c0c0c', '#141414', '#1a1a1a', '#202020'],
+    text: ['#e6e6e6', '#bdbdbd', '#9a9a9a'],
+    accent: '#d97757', danger: '#e06c75', success: '#4eba65', warning: '#e5c07b', pro: '#b48ead',
   },
-})
+  'catppuccin-mocha': {
+    label: 'Catppuccin Mocha',
+    surfaces: ['#11111b', '#181825', '#1e1e2e', '#232334'],
+    text: ['#cdd6f4', '#bac2de', '#a6adc8'],
+    accent: '#89b4fa', danger: '#f38ba8', success: '#a6e3a1', warning: '#f9e2af', pro: '#cba6f7',
+  },
+  dracula: {
+    label: 'Dracula',
+    surfaces: ['#191a21', '#21222c', '#282a36', '#2c2e3b'],
+    text: ['#f8f8f2', '#e2e2dc', '#a9b0d6'],
+    accent: '#bd93f9', danger: '#ff5555', success: '#50fa7b', warning: '#f1fa8c', pro: '#ff79c6',
+  },
+  nord: {
+    label: 'Nord',
+    surfaces: ['#242933', '#2a303b', '#2e3440', '#323946'],
+    text: ['#eceff4', '#d8dee9', '#aeb7c6'],
+    accent: '#88c0d0', danger: '#bf616a', success: '#a3be8c', warning: '#ebcb8b', pro: '#b48ead',
+  },
+  'tokyo-night': {
+    label: 'Tokyo Night',
+    surfaces: ['#16161e', '#1a1b26', '#1f2030', '#222336'],
+    text: ['#c0caf5', '#a9b1d6', '#8b93b8'],
+    accent: '#7aa2f7', danger: '#f7768e', success: '#9ece6a', warning: '#e0af68', pro: '#bb9af7',
+  },
+  'gruvbox-dark': {
+    label: 'Gruvbox Dark',
+    surfaces: ['#1d2021', '#232627', '#282828', '#2c2c2c'],
+    text: ['#ebdbb2', '#d5c4a1', '#a89984'],
+    accent: '#fe8019', danger: '#fb4934', success: '#b8bb26', warning: '#fabd2f', pro: '#d3869b',
+  },
+} satisfies Record<string, Palette>
+
+type PaletteName = keyof typeof PALETTES
 
 const MONO = { fontFamily: ['code'], fontSize: 14, lineHeight: 21 } as const
 
-const STYLE: ThemeSetArgs['style'] = {
-  Text: MONO,
-  Heading: { fontFamily: ['code'], fontWeight: 'bold' },
-  // No bubble: a plain line on the terminal's own background.
-  UserMessage: { ...MONO, fontWeight: 'bold', color: '#ffffff',backgroundColor: '#1a1a1a', radius: 0, paddingX: 8, paddingY: 4, shadow: 'none' },
-  AssistantMessage: { ...MONO, radius: 0, shadow: 'none' },
-  ToolUse: { fontFamily: ['code'], color: '#e6e6e6' },
+// One palette's whole look: colours from makeColors, and the terminal's type and rows.
+function lookFor(p: Palette) {
+  const [s0, s1, s2, s3] = p.surfaces
+  const [primary, secondary, muted] = p.text
+  const { theme, problems } = makeColors({
+    label: `Terminal (${p.label})`,
+    only: 'dark',
+    roles: { accent: p.accent, danger: p.danger, success: p.success, warning: p.warning, pro: p.pro },
+    dark: {
+      gray: {
+        anchors: {
+          'surface-0': s0, 'surface-1': s1, 'surface-2': s2, 'surface-3': s3,
+          'text-primary': primary, 'text-secondary': secondary, 'text-muted': muted,
+        },
+      },
+    },
+  })
+  const style: ThemeSetArgs['style'] = {
+    Text: MONO,
+    Heading: { fontFamily: ['code'], fontWeight: 'bold' },
+    // No bubble: a plain band on the terminal's own background.
+    UserMessage: { ...MONO, fontWeight: 'bold', color: primary, backgroundColor: s2, radius: 0, paddingX: 8, paddingY: 4, shadow: 'none' },
+    AssistantMessage: { ...MONO, radius: 0, shadow: 'none' },
+    ToolUse: { fontFamily: ['code'], color: primary },
+  }
+  const backdrop = { color: s0 }
+
+  return { full: { colors: theme, backdrop, style } as ThemeSetArgs, plain: { colors: theme, backdrop } as ThemeSetArgs, problems }
 }
-
-const LOOK: ThemeSetArgs = { colors: theme, backdrop: { color: '#0c0c0c' }, style: STYLE }
-
-const ORANGE = '#d97757'
-const GREEN = '#4eba65'
-const RED = '#e06c75'
-const GREY = '#9a9a9a'
 
 // The terminal's prompt mark. Unlike ">", the app never reads it as a quote.
 const PROMPT = '❯ '
@@ -54,7 +106,16 @@ let lastWord = ''
 
 const drawsHere = (surface: string) => surface === 'desktop'
 
-export const register: Register = on => {
+export const register: Register = (on, options) => {
+  const name = String(options.palette ?? 'terminal')
+  const palette: Palette = name in PALETTES ? PALETTES[name as PaletteName] : PALETTES.terminal
+  const { full, plain, problems } = lookFor(palette)
+  // Tool dots: accent while running, green when done, red on error, muted when interrupted.
+  const RUNNING = palette.accent
+  const DONE = palette.success
+  const FAILED = palette.danger
+  const STOPPED = palette.text[2]
+
   on('session.start', async ($, e, next) => {
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
 
@@ -62,11 +123,11 @@ export const register: Register = on => {
       $.ui.toast(unpainted)
     }
     try {
-      await $.theme.set(LOOK)
+      await $.theme.set(full)
     } catch (error) {
       // An older build that refuses `style` still gets the colours.
       $.ui.log(String(error))
-      await $.theme.set({ colors: theme, backdrop: { color: '#0c0c0c' } })
+      await $.theme.set(plain)
     }
 
     return next(e)
@@ -115,14 +176,14 @@ export const register: Register = on => {
     return next({ ...e, props: { ...p, word: `✻ ${word}` } })
   })
 
-  // Tool rows get a ●: orange while running, green when done, red on error.
+  // Tool rows get a ●, coloured by the call's state.
   on('ui.render', { component: 'ToolUse' }, async ($, e, next) => {
     if (!drawsHere(e.surface)) {
       return next(e)
     }
     const { Box, Text } = $.ui.resolve(e)
     const p = e.props
-    const color = p.isRunning ? ORANGE : p.isErrored ? RED : p.isInterrupted ? GREY : GREEN
+    const color = p.isRunning ? RUNNING : p.isErrored ? FAILED : p.isInterrupted ? STOPPED : DONE
 
     return (
       <Box flexDirection="row" gap={1}>
