@@ -1,0 +1,7 @@
+{
+  "name": "terminal-look",
+  "version": "0.1.0",
+  "description": "Makes the Claude desktop app's Code tab look like the Claude Code terminal: black background, monospace text, ❯ prompts, ● replies and tool rows, and a ✻ working line",
+  "license": "MIT",
+  "author": { "name": "g3ocycle" }
+}

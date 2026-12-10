@@ -1,0 +1,6 @@
+{
+  "name": "claude-terminal-look",
+  "owner": { "name": "g3ocycle" },
+  "metadata": { "description": "A Claude Code mod that gives the desktop app's Code tab the look of the terminal" },
+  "plugins": [{ "name": "terminal-look", "source": "./", "description": "Terminal look for the desktop app's Code tab" }]
+}
