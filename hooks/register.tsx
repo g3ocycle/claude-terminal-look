@@ -139,7 +139,7 @@ function lookFor(p: Palette) {
     Text: MONO,
     Heading: { fontFamily: ['code'], fontWeight: 'bold' },
     // No bubble: a plain band on the terminal's own background.
-    UserMessage: { ...MONO, fontWeight: 'bold', color: primary, backgroundColor: s2, borderColor: p.accent, borderWidth: 1, radius: 0, paddingX: 8, paddingY: 4, shadow: 'none' },
+    UserMessage: { ...MONO, color: primary, backgroundColor: s2, borderColor: p.accent, borderWidth: 1, radius: 0, paddingX: 8, paddingY: 4, shadow: 'none' },
     AssistantMessage: { ...MONO, radius: 0, shadow: 'none' },
     ToolUse: { fontFamily: ['code'], color: primary },
   }

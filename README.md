@@ -6,7 +6,7 @@ Fun little project as I was getting towards the end of my week, and the tokens w
 
 - **Colours:** a near-black background, light grey text and orange highlights by default, or one of twelve other dark palettes (see below).
 - **Type:** monospace text throughout, with square, bubble-free messages.
-- **Your prompts:** bold, starting with `❯ `, in a band with a thin accent-coloured border.
+- **Your prompts:** starting with `❯ `, in a band with a thin accent-coloured border.
 - **Replies:** open with a white `●`, unless they start with a heading, list, quote, code block or table.
 - **Tool calls:** a `●` beside each row: the palette's accent while running (orange by default), green when done, red on error, grey when interrupted.
 - **Working line:** `✻ Churning…` (or another word) while Claude works, or `✻` before the step the app names.
