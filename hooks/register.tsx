@@ -63,6 +63,54 @@ const PALETTES = {
     accent: '#fe8019', danger: '#fb4934', success: '#b8bb26', warning: '#fabd2f', pro: '#d3869b',
     code: 'gruvbox-dark-medium',
   },
+  'catppuccin-frappe': {
+    label: 'Catppuccin Frappé',
+    surfaces: ['#232634', '#292c3c', '#303446', '#343849'],
+    text: ['#c6d0f5', '#b5bfe2', '#a5adce'],
+    accent: '#8caaee', danger: '#e78284', success: '#a6d189', warning: '#e5c890', pro: '#ca9ee6',
+    code: 'catppuccin-frappe',
+  },
+  'catppuccin-macchiato': {
+    label: 'Catppuccin Macchiato',
+    surfaces: ['#181926', '#1e2030', '#24273a', '#282b3e'],
+    text: ['#cad3f5', '#b8c0e0', '#a5adcb'],
+    accent: '#8aadf4', danger: '#ed8796', success: '#a6da95', warning: '#eed49f', pro: '#c6a0f6',
+    code: 'catppuccin-macchiato',
+  },
+  'rose-pine': {
+    label: 'Rosé Pine',
+    surfaces: ['#191724', '#1f1d2e', '#232136', '#26233a'],
+    text: ['#e0def4', '#c4c1db', '#908caa'],
+    accent: '#c4a7e7', danger: '#eb6f92', success: '#9ccfd8', warning: '#f6c177', pro: '#ebbcba',
+    code: 'rose-pine',
+  },
+  kanagawa: {
+    label: 'Kanagawa',
+    surfaces: ['#16161d', '#1a1a22', '#1f1f28', '#23232d'],
+    text: ['#dcd7ba', '#c8c093', '#a6a69c'],
+    accent: '#7e9cd8', danger: '#e46876', success: '#98bb6c', warning: '#e6c384', pro: '#957fb8',
+    code: 'kanagawa-wave',
+  },
+  'ayu-mirage': {
+    label: 'Ayu Mirage',
+    surfaces: ['#1c212b', '#1f2430', '#242936', '#282e3b'],
+    text: ['#cccac2', '#b8b4a8', '#8a9199'],
+    accent: '#ffcc66', danger: '#f28779', success: '#d5ff80', warning: '#ffd173', pro: '#dfbfff',
+  },
+  everforest: {
+    label: 'Everforest',
+    surfaces: ['#232a2e', '#272e33', '#2d353b', '#323c41'],
+    text: ['#e6dcc3', '#bfb59c', '#9da9a0'], // main text a touch brighter than Everforest's #d3c6aa, so the app will paint it
+    accent: '#a7c080', danger: '#e67e80', success: '#83c092', warning: '#dbbc7f', pro: '#d699b6',
+    code: 'everforest-dark',
+  },
+  poimandres: {
+    label: 'Poimandres',
+    surfaces: ['#171922', '#1b1e28', '#1f2330', '#232735'],
+    text: ['#e4f0fb', '#a6accd', '#8a90b0'],
+    accent: '#5de4c7', danger: '#d0679d', success: '#5fb3a1', warning: '#fffac2', pro: '#fcc5e9',
+    code: 'poimandres',
+  },
 } satisfies Record<string, Palette>
 
 type PaletteName = keyof typeof PALETTES

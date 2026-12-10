@@ -1,6 +1,6 @@
 {
   "name": "terminal-look",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Makes the Claude desktop app's Code tab look like the Claude Code terminal: monospace text, ❯ prompts, ● replies and tool rows, a ✻ working line, in a choice of dark palettes",
   "license": "MIT",
   "author": {
@@ -10,15 +10,22 @@
     "palette": {
       "type": "string",
       "title": "Palette",
-      "description": "Colours for the terminal look: terminal (black and Claude orange), catppuccin-mocha, dracula, nord, tokyo-night or gruvbox-dark",
+      "description": "Colours for the terminal look: terminal, catppuccin-mocha, catppuccin-macchiato, catppuccin-frappe, dracula, nord, tokyo-night, gruvbox-dark, rose-pine, kanagawa, ayu-mirage, everforest, poimandres",
       "default": "terminal",
       "options": [
         "terminal",
         "catppuccin-mocha",
+        "catppuccin-macchiato",
+        "catppuccin-frappe",
         "dracula",
         "nord",
         "tokyo-night",
-        "gruvbox-dark"
+        "gruvbox-dark",
+        "rose-pine",
+        "kanagawa",
+        "ayu-mirage",
+        "everforest",
+        "poimandres"
       ]
     }
   }
