@@ -17,6 +17,8 @@ type Palette = {
   success: Hex
   warning: Hex
   pro: Hex
+  /** The app's code highlighting theme of the same name; absent keeps the app's own. */
+  code?: string
 }
 
 const PALETTES = {
@@ -31,30 +33,35 @@ const PALETTES = {
     surfaces: ['#11111b', '#181825', '#1e1e2e', '#232334'],
     text: ['#cdd6f4', '#bac2de', '#a6adc8'],
     accent: '#89b4fa', danger: '#f38ba8', success: '#a6e3a1', warning: '#f9e2af', pro: '#cba6f7',
+    code: 'catppuccin-mocha',
   },
   dracula: {
     label: 'Dracula',
     surfaces: ['#191a21', '#21222c', '#282a36', '#2c2e3b'],
     text: ['#f8f8f2', '#e2e2dc', '#a9b0d6'],
     accent: '#bd93f9', danger: '#ff5555', success: '#50fa7b', warning: '#f1fa8c', pro: '#ff79c6',
+    code: 'dracula',
   },
   nord: {
     label: 'Nord',
     surfaces: ['#242933', '#2a303b', '#2e3440', '#323946'],
     text: ['#eceff4', '#d8dee9', '#aeb7c6'],
     accent: '#88c0d0', danger: '#bf616a', success: '#a3be8c', warning: '#ebcb8b', pro: '#b48ead',
+    code: 'nord',
   },
   'tokyo-night': {
     label: 'Tokyo Night',
     surfaces: ['#16161e', '#1a1b26', '#1f2030', '#222336'],
     text: ['#c0caf5', '#a9b1d6', '#8b93b8'],
     accent: '#7aa2f7', danger: '#f7768e', success: '#9ece6a', warning: '#e0af68', pro: '#bb9af7',
+    code: 'tokyo-night',
   },
   'gruvbox-dark': {
     label: 'Gruvbox Dark',
     surfaces: ['#1d2021', '#232627', '#282828', '#2c2c2c'],
     text: ['#ebdbb2', '#d5c4a1', '#a89984'],
     accent: '#fe8019', danger: '#fb4934', success: '#b8bb26', warning: '#fabd2f', pro: '#d3869b',
+    code: 'gruvbox-dark-medium',
   },
 } satisfies Record<string, Palette>
 
@@ -69,6 +76,7 @@ function lookFor(p: Palette) {
   const { theme, problems } = makeColors({
     label: `Terminal (${p.label})`,
     only: 'dark',
+    ...(p.code === undefined ? {} : { codeTheme: { dark: p.code } }),
     roles: { accent: p.accent, danger: p.danger, success: p.success, warning: p.warning, pro: p.pro },
     dark: {
       gray: {
@@ -83,7 +91,7 @@ function lookFor(p: Palette) {
     Text: MONO,
     Heading: { fontFamily: ['code'], fontWeight: 'bold' },
     // No bubble: a plain band on the terminal's own background.
-    UserMessage: { ...MONO, fontWeight: 'bold', color: primary, backgroundColor: s2, radius: 0, paddingX: 8, paddingY: 4, shadow: 'none' },
+    UserMessage: { ...MONO, fontWeight: 'bold', color: primary, backgroundColor: s2, borderColor: p.accent, borderWidth: 1, radius: 0, paddingX: 8, paddingY: 4, shadow: 'none' },
     AssistantMessage: { ...MONO, radius: 0, shadow: 'none' },
     ToolUse: { fontFamily: ['code'], color: primary },
   }

@@ -6,7 +6,7 @@ Fun little project as I was getting towards the end of my week, and the tokens w
 
 - **Colours:** a near-black background, light grey text and orange highlights by default, or one of five other dark palettes (see below).
 - **Type:** monospace text throughout, with square, bubble-free messages.
-- **Your prompts:** bold, starting with `❯ `.
+- **Your prompts:** bold, starting with `❯ `, in a band with a thin accent-coloured border.
 - **Replies:** open with a white `●`, unless they start with a heading, list, quote, code block or table.
 - **Tool calls:** a `●` beside each row: the palette's accent while running (orange by default), green when done, red on error, grey when interrupted.
 - **Working line:** `✻ Churning…` (or another word) while Claude works, or `✻` before the step the app names.
@@ -44,7 +44,7 @@ Pick one with the mod's `palette` setting, offered when you install it:
 | `tokyo-night` | Tokyo Night |
 | `gruvbox-dark` | Gruvbox Dark |
 
-Each palette is built from that theme's published colours, and the tool-row dots follow it: accent while running, green when done, red on error. For a matching terminal, [Skynettheone/claude-themes](https://github.com/Skynettheone/claude-themes) has colour schemes for Windows Terminal, iTerm2, Ghostty, kitty, Alacritty and WezTerm.
+Each palette is built from that theme's published colours, and the tool-row dots and prompt border follow it. Every palette but `terminal` also switches code blocks to that theme's own highlighting (`terminal` keeps the app's). For a matching terminal, [Skynettheone/claude-themes](https://github.com/Skynettheone/claude-themes) has colour schemes for Windows Terminal, iTerm2, Ghostty, kitty, Alacritty and WezTerm.
 
 The app shows one theme at a time, so don't run this mod alongside another theme mod: whichever sets its theme last wins.
 
